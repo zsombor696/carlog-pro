@@ -1,83 +1,83 @@
-#importok
-from fastapi import FastAPI, Depends, HTTPException, Query
-from sqlmodel import Field,SQLModel, create_engine, select, Session
-from typing import Annotated
-#boilerplate
-sqlite_url = "sqlite:///database.db"
-engine = create_engine(sqlite_url, connect_args={"check_same_thread": False})
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+from database import supabase
 
-def create_db_and_tables():
-    SQLModel.metadata.create_all(engine)
+app = FastAPI(title="CarLog Pro API")
 
-def get_session():
-    with Session(engine) as session:
-        yield session
-SessionDep = Annotated[Session, Depends(get_session)]
-#app
-app = FastAPI(dependencies=[Depends(create_db_and_tables, scope="lifespan")])
-#maga az auto
-class CarBase(SQLModel):
-    marka: str = Field(index=True)
-    model: str = Field(index=True)
-    ev_jarat: int | None = Field(default=None, index=True)
-    ar: int | None = Field(default= None, index=True)
 
-class Car(CarBase, table=True):
-    id: int | None = Field(default=None, primary_key = True)
-    alvaz_szam : str
+# --- 1. Pydantic modellek (a Supabase oszlopneveivel!) ---
+class CarBase(BaseModel):
+    brand: str
+    model: str
+    year: int
+    license_plate: str | None = None
+    current_mileage: int = 0
 
-class CarPublic(CarBase):
-    id: int
+class CarCreate(CarBase):
+    user_id: str  # A Supabase Auth UUID
 
-class CarAdd(CarBase):
-    alvaz_szam : str
-
-class CarUpdate(CarBase):
-    marka: str | None = None
+class CarUpdate(BaseModel):
+    brand: str | None = None
     model: str | None = None
-    ev_jarat: int | None = None
-    ar: int | None = None
-    alvaz_szam: str | None = None
+    year: int | None = None
+    license_plate: str | None = None
+    current_mileage: int | None = None
 
-#CRUD
-#(CREATE)RUD
-@app.post("/cars/", response_model=CarPublic)
-def create_car(car: CarAdd, session: SessionDep):
-    db_car = Car.model_validate(car)
-    session.add(db_car)
-    session.commit()
-    session.refresh(db_car)
-    return db_car
 
-#C(READ)UD
-@app.get("/cars/", response_model=list[CarPublic])
-def read_cars(session: SessionDep, offset: int = 0, limit: Annotated[int, Query(le=100)] = 100):
-    return session.exec(select(Car).offset(offset).limit(limit)).all()
+# --- 2. Root ---
+@app.get("/")
+def root():
+    return {"status": "CarLog Pro API fut!"}
 
-@app.get("/cars/{car_id}", response_model=CarPublic)
-def read_car(car_id: int, session: SessionDep):
-    car = session.get(Car, car_id)
-    if not car:
-        raise HTTPException(status_code = 404, detail = "Car not found, add it on!")
-    return car
-#CR(UPDATE)D
-@app.patch("/cars/{car_id}", response_model=CarPublic)
-def update_car(car_id: int, car: CarUpdate, session: SessionDep):
-    car_db = session.get(Car,car_id)
-    if not car_db:
-        raise HTTPException(status_code=404, detail="Car not found.")
+
+# --- 3. CRUD (Supabase-zel) ---
+
+# CREATE
+@app.post("/cars/")
+def create_car(car: CarCreate):
+    data = car.model_dump()
+    response = supabase.table("cars").insert(data).execute()
+    return response.data[0]
+
+# READ (összes autó + szerviznaplók!)
+@app.get("/cars/")
+def read_cars(offset: int = 0, limit: int = 100):
+    response = (
+        supabase.table("cars")
+        .select("*, service_logs(*)")
+        .range(offset, offset + limit - 1)
+        .execute()
+    )
+    return response.data
+
+# READ (egy autó ID alapján)
+@app.get("/cars/{car_id}")
+def read_car(car_id: int):
+    response = (
+        supabase.table("cars")
+        .select("*, service_logs(*)")
+        .eq("id", car_id)
+        .execute()
+    )
+    if not response.data:
+        raise HTTPException(status_code=404, detail="Car not found, add it on!")
+    return response.data[0]
+
+# UPDATE
+@app.patch("/cars/{car_id}")
+def update_car(car_id: int, car: CarUpdate):
     car_data = car.model_dump(exclude_unset=True)
-    car_db.sqlmodel_update(car_data)
-    session.add(car_db)
-    session.commit()
-    session.refresh(car_db)
-    return car_db
-#CRU(DELETE)
-@app.delete("/cars/{car_id}")
-def delete_car(car_id: int, session: SessionDep):
-    car = session.get(Car, car_id)
-    if not car:
+    if not car_data:
+        raise HTTPException(status_code=400, detail="Nincs frissítendő adat.")
+    response = supabase.table("cars").update(car_data).eq("id", car_id).execute()
+    if not response.data:
         raise HTTPException(status_code=404, detail="Car not found.")
-    session.delete(car)
-    session.commit()
+    return response.data[0]
+
+# DELETE
+@app.delete("/cars/{car_id}")
+def delete_car(car_id: int):
+    response = supabase.table("cars").delete().eq("id", car_id).execute()
+    if not response.data:
+        raise HTTPException(status_code=404, detail="Car not found.")
     return {"Byebye": True}
