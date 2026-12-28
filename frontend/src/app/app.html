@@ -1,14 +1,30 @@
-<main class="page">
-  <div class="card">
-    <span class="badge">Coming Soon</span>
-    <h1>CarLog <span>Pro</span></h1>
-    <p class="subtitle">
-      Track your vehicles, service history, and maintenance costs in one clean dashboard.
-    </p>
-    <div class="stack">
-      <span>Angular</span>
-      <span>FastAPI</span>
-      <span>Supabase</span>
+<h1>CarLog Pro</h1>
+
+@if (!isLoggedIn) {
+  <form (ngSubmit)="login()">
+    <input [(ngModel)]="email" name="email" type="email" placeholder="Email" required>
+    <input [(ngModel)]="password" name="password" type="password" placeholder="Jelszó" required>
+    <button type="submit">Bejelentkezés</button>
+    <button type="button" (click)="register()">Regisztráció</button>
+  </form>
+} @else {
+  <button (click)="logout()">Kijelentkezés</button>
+
+  <form (ngSubmit)="addCar()">
+    <input [(ngModel)]="newCar.brand" name="brand" placeholder="Márka" required>
+    <input [(ngModel)]="newCar.model" name="model" placeholder="Modell" required>
+    <input [(ngModel)]="newCar.year" name="year" type="number" placeholder="Évjárat" required>
+    <input [(ngModel)]="newCar.current_mileage" name="mileage" type="number" placeholder="Km állás">
+    <button type="submit">Hozzáadás</button>
+  </form>
+
+  <hr>
+
+  @for (car of cars; track car.id) {
+    <div>
+      <strong>{{ car.brand }} {{ car.model }}</strong> ({{ car.year }}) — {{ car.current_mileage }} km
     </div>
-  </div>
-</main>
+  } @empty {
+    <p>Még nincs autó a listában.</p>
+  }
+}

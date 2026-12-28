@@ -14,6 +14,15 @@ class AuthCredentials(BaseModel):
 def register(creds: AuthCredentials):
     try:
         res = supabase.auth.sign_up({"email": creds.email, "password": creds.password})
+        
+        # Ha sikeres a regisztráció, automatikusan létrehozzuk a profilját is!
+        if res.user:
+            supabase.table("profiles").insert({
+                "id": res.user.id,
+                "full_name": creds.email.split("@")[0],  # alapértelmezett név az email elejéből
+                "is_pro": False
+            }).execute()
+
         return {"message": "Sikeres regisztráció!", "user": res.user}
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))

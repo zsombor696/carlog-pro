@@ -1,12 +1,85 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { CarService } from './services/car.service';
+import { AuthService } from './services/auth.service'; // vagy auth.service, ha átnevezted!
+import { Car, CarCreate } from './models/car.model';
+
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  standalone: true,
+  imports: [FormsModule],
   templateUrl: './app.html',
+  styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('frontend');
+export class App implements OnInit {
+  private carService = inject(CarService);
+  private authService = inject(AuthService);
+  private cdr = inject(ChangeDetectorRef);
+
+  isLoggedIn = false;
+  email = '';
+  password = '';
+
+  cars: Car[] = [];
+  newCar: CarCreate = {
+    brand: '',
+    model: '',
+    year: 2026,
+    current_mileage: 0
+  };
+
+  ngOnInit(): void {
+    // Csak akkor kérjük le az autókat, ha már van elmentett token!
+    if (this.authService.getToken()) {
+      this.isLoggedIn = true;
+      this.loadCars();
+    }
+  }
+  register(): void {
+    this.authService.register(this.email, this.password).subscribe({
+      next: () => {
+        alert('Sikeres regisztráció! Most már bejelentkezhetsz.');
+      },
+      error: (err) => console.error('Regisztrációs hiba:', err.error?.detail || err)
+    });
+  }
+
+  login(): void {
+    this.authService.login(this.email, this.password).subscribe({
+      next: () => {
+        this.isLoggedIn = true;
+        this.loadCars();
+      },
+      error: (err) => console.error('Bejelentkezési hiba:', err)
+    });
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.isLoggedIn = false;
+    this.cars = [];
+  }
+
+loadCars(): void {
+    this.carService.getCars().subscribe({
+      next: (data) => {
+        this.cars = data;
+        this.cdr.detectChanges(); // <-- 2. sor (azonnal frissíti a nézetet!)
+      },
+      error: (err) => console.error('Hiba az autók lekérésekor:', err)
+    });
+  }
+
+  addCar(): void {
+    if (!this.newCar.brand || !this.newCar.model) return;
+    this.carService.createCar(this.newCar).subscribe({
+      next: (created) => {
+        this.cars = [...this.cars, created]; // push helyett új tömb (Angular-barátabb)
+        this.newCar = { brand: '', model: '', year: 2026, current_mileage: 0 };
+        this.cdr.detectChanges(); // <-- 3. sor (azonnal megjelenik!)
+      },
+      error: (err) => console.error('Hiba hozzáadáskor:', err)
+    });
+  }
 }
