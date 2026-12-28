@@ -33,8 +33,36 @@
         <span>
           <strong>{{ car.brand }} {{ car.model }}</strong> ({{ car.year }}) — {{ car.current_mileage }} km
         </span>
+        <button type="button" (click)="toggleLogs(car.id)">Szerviznapló</button>
         <button type="button" (click)="startEdit(car)">Szerkesztés</button>
         <button type="button" (click)="deleteCar(car.id)">Törlés</button>
+      }
+
+      @if (selectedCarId === car.id) {
+        <div class="logs-panel">
+          <h4>Szervizelőzmények</h4>
+
+          <form (ngSubmit)="addLog(car)">
+            <input [(ngModel)]="newLog.title" name="logTitle" placeholder="Művelet (pl. Olajcsere)" required />
+            <input type="number" [(ngModel)]="newLog.mileage" name="logMileage" placeholder="Km" required />
+            <input type="number" [(ngModel)]="newLog.cost" name="logCost" placeholder="Költség" />
+            <input type="date" [(ngModel)]="newLog.service_date" name="logDate" />
+            <input [(ngModel)]="newLog.notes" name="logNotes" placeholder="Megjegyzés" />
+            <button type="submit">Napló hozzáadása</button>
+          </form>
+
+          @for (log of car.service_logs || []; track log.id) {
+            <div class="log-item">
+              <span>
+                <strong>{{ log.title }}</strong> — {{ log.mileage }} km | {{ log.cost ?? 0 }} | {{ log.service_date }}
+                @if (log.notes) { <em>({{ log.notes }})</em> }
+              </span>
+              <button type="button" (click)="deleteLog(car, log.id)">Törlés</button>
+            </div>
+          } @empty {
+            <p>Még nincs szervizbejegyzés ehhez az autóhoz.</p>
+          }
+        </div>
       }
     </div>
   } @empty {

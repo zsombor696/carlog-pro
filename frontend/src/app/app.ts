@@ -125,4 +125,40 @@ loadCars(): void {
       error: (err) => console.error('Hiba szerkesztéskor:', err.error?.detail || err)
     });
   }
+  selectedCarId: number | null = null;
+  newLog = {
+    title: '',
+    mileage: 0,
+    cost: 0,
+    service_date: '2026-12-28',
+    notes: ''
+  };
+
+  toggleLogs(carId: number): void {
+    this.selectedCarId = this.selectedCarId === carId ? null : carId;
+  }
+
+  addLog(car: Car): void {
+    this.carService.addLog(car.id, this.newLog).subscribe({
+      next: (createdLog) => {
+        if (!car.service_logs) {
+          car.service_logs = [];
+        }
+        car.service_logs.push(createdLog);
+        this.newLog = { title: '', mileage: 0, cost: 0, service_date: '2026-12-28', notes: '' };
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error('Hiba szerviznapló hozzáadásakor:', err.error?.detail || err)
+    });
+  }
+
+  deleteLog(car: Car, logId: number): void {
+    this.carService.deleteLog(car.id, logId).subscribe({
+      next: () => {
+        car.service_logs = (car.service_logs || []).filter(l => l.id !== logId);
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error('Hiba szerviznapló törlésekor:', err.error?.detail || err)
+    });
+  }
 }
