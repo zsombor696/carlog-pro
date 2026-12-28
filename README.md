@@ -9,7 +9,7 @@ A FastAPI backend for tracking vehicles and their service logs, backed by Supaba
 - **Tooling:** `uv`, python-dotenv
 
 ## Project Structure
-
+```
 carlog-pro/
 ├── backend/
 │   ├── main.py                # FastAPI entrypoint & CORS setup
@@ -21,7 +21,7 @@ carlog-pro/
 │       ├── cars.py            # Cars CRUD endpoints
 │       └── service_logs.py    # Service logs CRUD endpoints
 └── .gitignore
-
+```
 ## Setup & Installation
 
 1. Navigate to the backend folder:
