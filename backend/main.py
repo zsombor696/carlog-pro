@@ -1,8 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from routers import cars, service_logs, auth
+from exceptions import register_exception_handlers
 
 app = FastAPI(title="CarLog Pro API")
+register_exception_handlers(app)
 
 origins = [
     "http://localhost:4200",
