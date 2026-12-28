@@ -80,6 +80,49 @@ loadCars(): void {
         this.cdr.detectChanges(); // <-- 3. sor (azonnal megjelenik!)
       },
       error: (err) => console.error('Hiba hozzáadáskor:', err)
+    }); 
+  }
+
+  editingCarId: number | null = null;
+  editCarData: { brand: string; model: string; year: number; current_mileage: number } = {
+    brand: '',
+    model: '',
+    year: 2026,
+    current_mileage: 0
+  };
+
+  deleteCar(id: number): void {
+    this.carService.deleteCar(id).subscribe({
+      next: () => {
+        this.cars = this.cars.filter(c => c.id !== id);
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error('Hiba törléskor:', err.error?.detail || err)
+    });
+  }
+
+  startEdit(car: Car): void {
+    this.editingCarId = car.id;
+    this.editCarData = {
+      brand: car.brand,
+      model: car.model,
+      year: car.year,
+      current_mileage: car.current_mileage
+    };
+  }
+
+  cancelEdit(): void {
+    this.editingCarId = null;
+  }
+
+  saveEdit(id: number): void {
+    this.carService.updateCar(id, this.editCarData).subscribe({
+      next: (updated) => {
+        this.cars = this.cars.map(c => (c.id === id ? updated : c));
+        this.editingCarId = null;
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error('Hiba szerkesztéskor:', err.error?.detail || err)
     });
   }
 }

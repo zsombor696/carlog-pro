@@ -21,8 +21,21 @@
   <hr>
 
   @for (car of cars; track car.id) {
-    <div>
-      <strong>{{ car.brand }} {{ car.model }}</strong> ({{ car.year }}) — {{ car.current_mileage }} km
+    <div class="car-item">
+      @if (editingCarId === car.id) {
+        <input [(ngModel)]="editCarData.brand" placeholder="Márka" />
+        <input [(ngModel)]="editCarData.model" placeholder="Modell" />
+        <input type="number" [(ngModel)]="editCarData.year" />
+        <input type="number" [(ngModel)]="editCarData.current_mileage" />
+        <button type="button" (click)="saveEdit(car.id)">Mentés</button>
+        <button type="button" (click)="cancelEdit()">Mégse</button>
+      } @else {
+        <span>
+          <strong>{{ car.brand }} {{ car.model }}</strong> ({{ car.year }}) — {{ car.current_mileage }} km
+        </span>
+        <button type="button" (click)="startEdit(car)">Szerkesztés</button>
+        <button type="button" (click)="deleteCar(car.id)">Törlés</button>
+      }
     </div>
   } @empty {
     <p>Még nincs autó a listában.</p>
