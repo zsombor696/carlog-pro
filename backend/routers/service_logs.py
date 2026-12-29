@@ -28,15 +28,18 @@ def add_car_log(car_id: int, log: ServiceLogCreate):
         raise HTTPException(status_code=400, detail="Nem sikerült hozzáadni a szerviznaplót.")
     return response.data[0]
 
-@router.get("/")
+@router.get("/{log_id}"")
 def get_car_logs(car_id: int):
     response = (
         supabase.table("service_logs")
         .select("*")
+        .eq("id", log_id)
         .eq("car_id", car_id)
         .execute()
     )
-    return response.data
+    if not response.data:
+        raise HTTPException(status_code=404, detail="Service log not found.")
+    return response.data[0]
 
 @router.patch("/{log_id}")
 def update_car_log(car_id: int, log_id: int, log: ServiceLogUpdate):
