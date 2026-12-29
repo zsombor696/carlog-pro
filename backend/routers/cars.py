@@ -38,12 +38,12 @@ def create_car(car: CarCreate, current_user=Depends(get_current_user)):
 def read_cars(
     offset: int = 0,
     limit: int = 100,
-    current_user=Depends(get_current_user),
+    # current_user=Depends(get_current_user),  <-- ezt kikommenteled
 ):
     response = (
         supabase.table("cars")
         .select("*, service_logs(*)")
-        .eq("user_id", current_user.id)  # csak a saját autóit látja!
+        # .eq("user_id", current_user.id)      <-- ÉS ezt is kikommenteled!
         .range(offset, offset + limit - 1)
         .execute()
     )

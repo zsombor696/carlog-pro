@@ -137,6 +137,9 @@ loadCars(): void {
   toggleLogs(carId: number): void {
     this.selectedCarId = this.selectedCarId === carId ? null : carId;
   }
+  getTotalCost(car: Car): number {
+  return (car.service_logs ?? []).reduce((sum, log) => sum + (log.cost ?? 0), 0);
+  }
 
   addLog(car: Car): void {
     this.carService.addLog(car.id, this.newLog).subscribe({
