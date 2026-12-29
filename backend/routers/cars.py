@@ -26,7 +26,7 @@ class CarUpdate(BaseModel):
     current_mileage: int | None = None
 
 
-@router.post("/")
+@router.post("/", status_code = 201)
 def create_car(car: CarCreate, current_user=Depends(get_current_user)):
     data = car.model_dump()
     data["user_id"] = current_user.id  # automatikusan a belépett user ID-ja!

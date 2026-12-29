@@ -19,7 +19,7 @@ class ServiceLogUpdate(BaseModel):
     service_date: str | None = None
     notes: str | None = None
 
-@router.post("/")
+@router.post("/", status_code = 201)
 def add_car_log(car_id: int, log: ServiceLogCreate):
     data = log.model_dump(exclude_none=True)
     data["car_id"] = car_id
