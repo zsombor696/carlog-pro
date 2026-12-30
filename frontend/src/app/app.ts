@@ -1,14 +1,15 @@
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CarService } from './services/car.service';
-import { AuthService } from './services/auth.service'; // vagy auth.service, ha átnevezted!
+import { AuthService } from './services/auth.service';
 import { Car, CarCreate } from './models/car.model';
+import { DecimalPipe } from '@angular/common';
 
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, DecimalPipe],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -30,7 +31,6 @@ export class App implements OnInit {
   };
 
   ngOnInit(): void {
-    // Csak akkor kérjük le az autókat, ha már van elmentett token!
     if (this.authService.getToken()) {
       this.isLoggedIn = true;
       this.loadCars();
@@ -65,7 +65,7 @@ loadCars(): void {
     this.carService.getCars().subscribe({
       next: (data) => {
         this.cars = data;
-        this.cdr.detectChanges(); // <-- 2. sor (azonnal frissíti a nézetet!)
+        this.cdr.detectChanges();
       },
       error: (err) => console.error('Hiba az autók lekérésekor:', err)
     });
@@ -75,9 +75,9 @@ loadCars(): void {
     if (!this.newCar.brand || !this.newCar.model) return;
     this.carService.createCar(this.newCar).subscribe({
       next: (created) => {
-        this.cars = [...this.cars, created]; // push helyett új tömb (Angular-barátabb)
+        this.cars = [...this.cars, created];
         this.newCar = { brand: '', model: '', year: 2026, current_mileage: 0 };
-        this.cdr.detectChanges(); // <-- 3. sor (azonnal megjelenik!)
+        this.cdr.detectChanges();
       },
       error: (err) => console.error('Hiba hozzáadáskor:', err)
     }); 
