@@ -65,6 +65,9 @@
           <div class="total-cost">
             <strong>Teljes költség: </strong> {{ getTotalCost(car)}} Ft
           </div>
+          <div class="fleet-summary">
+            <h3>Összes szervizköltség: {{ getTotalFleetCost() | number }} Ft</h3>
+          </div>
         </div>
       }
     </div>
