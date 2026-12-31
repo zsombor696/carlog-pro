@@ -9,7 +9,7 @@ class ServiceLogCreate(BaseModel):
     title: str
     mileage: int
     cost: int | None = None
-    service_date: str | None = None  # pl. "2026-12-26"
+    service_date: str | None = None
     notes: str | None = None
 
 class ServiceLogUpdate(BaseModel):

@@ -5,24 +5,26 @@
     <nav class="nav-links">
       <a routerLink="/">KEZDŐLAP</a>
       @if (authService.currentUser()?.role === 'admin') {
-      <a routerLink="/admin">ADMIN</a>
+        <a routerLink="/admin">ADMIN</a>
       }
       <a routerLink="/cars" class="nav-cta">GARÁZSOM</a>
-    <a routerLink="/account" class="nav-profile">
-      @if (authService.currentUser(); as user) {
-      @if (user.avatar_url) {
-      <img [src]="user.avatar_url" alt="Profilkép" class="nav-avatar" />
-      } @else {
-      <span class="nav-avatar-placeholder">
-        {{ user.email[0].toUpperCase() }}
-      </span>
-      }
-      <span class="nav-username">{{ getDisplayName() }}</span>
-      } @else {
-      <span>BEJELENTKEZÉS</span>
-      }
-    </a>
+
+      <a routerLink="/account" class="nav-profile">
+        @if (authService.currentUser(); as user) {
+          @if (user.avatar_url) {
+            <img [src]="user.avatar_url" alt="Profilkép" class="nav-avatar" />
+          } @else {
+            <span class="nav-avatar-placeholder">
+              {{ user.email[0].toUpperCase() }}
+            </span>
+          }
+          <span class="nav-username">{{ getDisplayName() }}</span>
+        } @else {
+          <span>BEJELENTKEZÉS</span>
+        }
+      </a>
     </nav>
+
   </div>
 </header>
 

@@ -15,7 +15,7 @@ class CarBase(BaseModel):
 
 
 class CarCreate(CarBase):
-    pass  # már NEM kell ide a user_id!
+    pass
 
 
 class CarUpdate(BaseModel):
@@ -63,7 +63,7 @@ def update_car(
         supabase.table("cars")
         .update(car_data)
         .eq("id", car_id)
-        .eq("user_id", current_user.id)  # csak a sajátját módosíthatja!
+        .eq("user_id", current_user.id)
         .execute()
     )
     if not response.data:
@@ -77,7 +77,7 @@ def delete_car(car_id: int, current_user=Depends(get_current_user)):
         supabase.table("cars")
         .delete()
         .eq("id", car_id)
-        .eq("user_id", current_user.id)  # csak a sajátját törölheti!
+        .eq("user_id", current_user.id)
         .execute()
     )
     if not response.data:

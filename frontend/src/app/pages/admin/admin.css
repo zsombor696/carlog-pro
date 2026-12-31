@@ -131,11 +131,34 @@
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  width: 100%;
+  max-width: 240px;
 }
 
 .inline-edit input {
+  width: 100%;
   padding: 0.45rem 0.7rem;
   font-size: 0.85rem;
+}
+
+.role-select {
+  width: 100%;
+  max-width: 140px;
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(5, 10, 24, 0.65);
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.role-select:focus {
+  border-color: #60a5fa;
+  background: rgba(5, 10, 24, 0.88);
 }
 
 .actions-cell {
@@ -169,4 +192,48 @@
 .btn-cancel-sm {
   background: rgba(255, 255, 255, 0.08);
   color: #cbd5e1;
+}
+.role-toggle {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  border-radius: 999px;
+  border: 2px solid #cbd5e1;
+  background: #cbd5e1;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.role-toggle.is-admin {
+  background: #60a5fa;
+  border-color: #60a5fa;
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.role-toggle.is-admin .toggle-knob {
+  transform: translateX(24px);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-5px); }
+  40%      { transform: translateX(5px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+
+.role-toggle.shake {
+  animation: shake 0.35s ease;
 }

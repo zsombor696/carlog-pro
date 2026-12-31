@@ -9,7 +9,6 @@
       <a routerLink="/cars" class="btn-secondary">← Vissza a garázsba</a>
     </header>
 
-    <!-- Fülváltó -->
     <div class="tabs">
       <button
         type="button"
@@ -34,7 +33,6 @@
     } @else if (errorMessage) {
       <div class="msg-error">{{ errorMessage }}</div>
     } @else if (activeTab === 'users') {
-      <!-- FELHASZNÁLÓK TÁBLÁZAT -->
       <div class="table-wrap">
         <table class="admin-table">
           <thead>
@@ -68,12 +66,23 @@
                   }
                 </td>
                 <td>
-                  <span class="role-badge" [class.is-admin]="user.role === 'admin'">
-                    {{ user.role }}
-                  </span>
+                  <button
+                    type="button"
+                    class="role-toggle"
+                    [class.is-admin]="user.role === 'admin'"
+                    [class.shake]="shakingUserId === user.id"
+                    (click)="toggleRole(user)"
+                    [title]="user.role === 'admin' ? 'Admin jog elvétele' : 'Admin jog adása'"
+                  >
+                    <span class="toggle-knob"></span>
+                  </button>
                 </td>
+
+
                 <td>{{ (user.cars ?? []).length }} db</td>
+
                 <td class="mono">{{ user.id }}</td>
+
                 <td class="right actions-cell">
                   @if (editingUserId === user.id) {
                     <button type="button" class="btn-save-sm" (click)="saveUser(user)">
@@ -101,7 +110,6 @@
         </table>
       </div>
     } @else {
-      <!-- AUTÓK TÁBLÁZAT -->
       <div class="table-wrap">
         <table class="admin-table">
           <thead>

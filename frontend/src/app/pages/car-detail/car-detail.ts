@@ -23,11 +23,9 @@ export class CarDetail implements OnInit {
   loading = true;
   errorMsg: string | null = null;
 
-  // Autó szerkesztése
   isEditingCar = false;
   editCarData: CarUpdate = {};
 
-  // Új szerviznapló
   newLog = {
     title: '',
     mileage: 0,

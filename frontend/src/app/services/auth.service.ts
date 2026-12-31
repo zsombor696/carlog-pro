@@ -1,6 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 interface LoginResponse {
   access_token: string;
@@ -19,9 +20,8 @@ export interface UserProfile {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:8000/auth';
+  private apiUrl = `${environment.apiUrl}/auth`;
 
-  // Élő felhasználó-állapot a navbarhoz
   currentUser = signal<UserProfile | null>(null);
 
   register(email: string, password: string): Observable<unknown> {
@@ -32,7 +32,6 @@ export class AuthService {
     return this.http.post<LoginResponse>(`${this.apiUrl}/login`, { email, password }).pipe(
       tap((res) => {
         localStorage.setItem('access_token', res.access_token);
-        // Belépés után azonnal betöltjük a profilt a navbarba
         this.getMe().subscribe();
       })
     );
@@ -76,9 +75,6 @@ export class AuthService {
       })
     );
   }
-  // auth.service.ts (példa)
-get isAdmin(): boolean {
-  return localStorage.getItem('role') === 'admin';
-}
 
+  
 }

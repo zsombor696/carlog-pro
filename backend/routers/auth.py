@@ -17,11 +17,10 @@ def register(creds: AuthCredentials):
     try:
         res = supabase.auth.sign_up({"email": creds.email, "password": creds.password})
         
-        # Ha sikeres a regisztráció, automatikusan létrehozzuk a profilját is!
         if res.user:
             supabase.table("profiles").insert({
                 "id": res.user.id,
-                "full_name": creds.email.split("@")[0],  # alapértelmezett név az email elejéből
+                "full_name": creds.email.split("@")[0],
                 "is_pro": False
             }).execute()
 
@@ -62,16 +61,17 @@ def update_password(data: dict, current_user=Depends(get_current_user)):
 def get_me(current_user=Depends(get_current_user)):
     profile = (
         supabase.table("profiles")
-        .select("avatar_url")
+        .select("avatar_url, role")
         .eq("id", current_user.id)
         .execute()
     )
-    avatar_url = profile.data[0].get("avatar_url") if profile.data else None
+    row = profile.data[0] if profile.data else {}
     return {
         "id": current_user.id,
         "email": current_user.email,
         "created_at": str(current_user.created_at),
-        "avatar_url": avatar_url,
+        "avatar_url": row.get("avatar_url"),
+        "role": row.get("role"),
     }
 
 

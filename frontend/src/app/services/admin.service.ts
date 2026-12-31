@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Car } from '../models/car.model';
+import { environment } from '../../environments/environment';
 
 export interface AdminUser {
   id: string;
@@ -15,7 +16,7 @@ export interface AdminUser {
   providedIn: 'root',
 })
 export class AdminService {
-  private apiUrl = 'http://127.0.0.1:8000/admin';
+  private apiUrl = `${environment.apiUrl}/admin`;
 
   constructor(private http: HttpClient) {}
 
@@ -28,11 +29,11 @@ export class AdminService {
       `${this.apiUrl}/cars/${carId}`
     );
   }
-  updateUser(
+updateUser(
   userId: string,
-  payload: { email?: string; password?: string }
-): Observable<{ updated: boolean; user_id: string; email?: string }> {
-  return this.http.patch<{ updated: boolean; user_id: string; email?: string }>(
+  payload: { email?: string; password?: string; role?: string }
+): Observable<{ updated: boolean; user_id: string; email?: string; role?: string }> {
+  return this.http.patch<{ updated: boolean; user_id: string; email?: string; role?: string }>(
     `${this.apiUrl}/users/${userId}`,
     payload
   );

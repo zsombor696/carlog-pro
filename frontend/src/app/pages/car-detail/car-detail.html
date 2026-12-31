@@ -12,7 +12,6 @@
             <div class="error-box">{{ errorMsg }}</div>
             }
 
-            <!-- Autó fejléc kártya -->
             <section class="hero-card">
                 @if (!isEditingCar) {
                 <div class="hero-top">
@@ -63,7 +62,6 @@
                 }
             </section>
 
-            <!-- Új szerviznapló űrlap -->
             <section class="panel">
                 <h2>Új szervizbejegyzés</h2>
                 <form (ngSubmit)="addLog()" class="log-form">
@@ -78,7 +76,6 @@
                 </form>
             </section>
 
-            <!-- Szerviznaplók listája -->
             <section class="panel">
                 <h2>Szervizelőzmények</h2>
                 <div class="logs-list">

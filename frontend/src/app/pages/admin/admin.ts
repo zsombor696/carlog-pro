@@ -1,9 +1,10 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink, } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { AdminService, AdminUser } from '../../services/admin.service';
+import { AdminService, AdminUser,  } from '../../services/admin.service';
 import { Car } from '../../models/car.model';
+import { AuthService } from '../../services/auth.service';
 
 interface AdminCarRow extends Car {
   owner_name: string;
@@ -26,11 +27,16 @@ export class Admin implements OnInit {
   editingUserId: string | null = null;
   editEmail = '';
   editPassword = '';
+  editRole = 'user';
+  shakingUserId: string | null = null;
 
   constructor(
     private adminService: AdminService,
-    private cdr: ChangeDetectorRef
-  ) {}
+    private authService: AuthService,
+    private cdr: ChangeDetectorRef,
+    private router: Router
+  ) { }
+
 
   ngOnInit(): void {
     this.loadUsers();
@@ -48,11 +54,16 @@ export class Admin implements OnInit {
         this.cdr.detectChanges();
       },
       error: (err) => {
+        if (err.status === 401 || err.status === 403) {
+          this.router.navigate(['/']);
+          return;
+        }
         this.errorMessage =
-          err.error?.detail ?? 'Hiba a felhasználók betöltésekor (van admin jogod?).';
+          err.error?.detail ?? 'Hiba a felhasználók betöltésekor.';
         this.loading = false;
         this.cdr.detectChanges();
       },
+
     });
   }
 
@@ -86,24 +97,28 @@ export class Admin implements OnInit {
     this.editingUserId = user.id;
     this.editEmail = user.email ?? '';
     this.editPassword = '';
+    this.editRole = user.role || 'user';
   }
 
   cancelEditUser(): void {
     this.editingUserId = null;
     this.editEmail = '';
     this.editPassword = '';
+    this.editRole = 'user';
   }
 
   saveUser(user: AdminUser): void {
-    const payload: { email?: string; password?: string } = {};
+    const payload: { email?: string; password?: string; role?: string } = {};
     if (this.editEmail.trim()) payload.email = this.editEmail.trim();
     if (this.editPassword.trim()) payload.password = this.editPassword.trim();
+    if (this.editRole !== user.role) payload.role = this.editRole;
 
-    if (!payload.email && !payload.password) return;
+    if (!payload.email && !payload.password && !payload.role) return;
 
     this.adminService.updateUser(user.id, payload).subscribe({
       next: (res) => {
         if (res.email) user.email = res.email;
+        if (res.role) user.role = res.role;
         this.cancelEditUser();
         this.cdr.detectChanges();
       },
@@ -112,6 +127,8 @@ export class Admin implements OnInit {
       },
     });
   }
+
+
 
   deleteUser(userId: string): void {
     if (!confirm('Biztosan törlöd ezt a felhasználót?')) return;
@@ -127,4 +144,27 @@ export class Admin implements OnInit {
       },
     });
   }
+
+  toggleRole(user: AdminUser): void {
+    if (user.id === this.authService.currentUser()?.id) {
+      return; // Saját magadtól nem veheted el az admin jogot
+    }
+
+    const newRole = user.role === 'admin' ? 'user' : 'admin';
+    this.adminService.updateUser(user.id, { role: newRole }).subscribe({
+      next: (res) => {
+        if (res.role) user.role = res.role;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.shakingUserId = user.id;
+        this.cdr.detectChanges();
+        setTimeout(() => {
+          this.shakingUserId = null;
+          this.cdr.detectChanges();
+        }, 400);
+      },
+    });
+  }
+
 }

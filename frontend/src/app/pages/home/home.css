@@ -5,7 +5,6 @@
   width: 100%;
 }
 
-/* Bal 50%: éles kép, egy nagyon finom kék-sötét tónussal */
 .split-left {
   background:
     linear-gradient(rgba(5, 10, 24, 0.15), rgba(5, 10, 24, 0.35)),
@@ -13,7 +12,6 @@
   min-height: 100vh;
 }
 
-/* Jobb 50%: tömör, nyugodt háttér — tökéletes olvashatóság */
 .split-right {
   background-color: #050a18;
   display: flex;
@@ -68,7 +66,6 @@
   margin-bottom: 3rem;
 }
 
-/* Letisztult fehér fő gomb (sárga majd a legvégén!) */
 .btn-main {
   display: inline-flex;
   align-items: center;
@@ -98,7 +95,6 @@
   color: #475569;
 }
 
-/* Mobil / tablet nézet: egymás alá kerülnek */
 @media (max-width: 900px) {
   .split-layout {
     grid-template-columns: 1fr;
@@ -122,13 +118,11 @@
     url('/bg-mountains.jpg') center / cover no-repeat;
   min-height: 100vh;
 }
-/* Bal oldali kép finom, lassabb megjelenése */
 .hero-image,
 .split-left {
   animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Jobb oldali szöveges blokk lépcsőzetes beúszása */
 .hero-content > *,
 .split-right > * {
   animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;

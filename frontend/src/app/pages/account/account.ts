@@ -17,28 +17,21 @@ export class Account implements OnInit {
   private cdr = inject(ChangeDetectorRef);
 
   isLoggedIn = false;
-
-  // --- Bejelentkezés / Regisztráció ---
   authMode: 'login' | 'register' = 'login';
   email = '';
   password = '';
   confirmPassword = '';
   authError: string | null = null;
   isSubmitting = false;
-
-  // --- Email módosítás ---
   newEmail = '';
   emailMessage: string | null = null;
   emailError: string | null = null;
   isUpdatingEmail = false;
-
-  // --- Jelszó módosítás ---
   newPassword = '';
   newConfirmPassword = '';
   passwordMessage: string | null = null;
   passwordError: string | null = null;
   isUpdatingPassword = false;
-  // --- Profilkep ---
   userEmail = '';
   joinedAt = '';
   avatarUrl: string | null = null;
@@ -101,7 +94,6 @@ export class Account implements OnInit {
     this.isSubmitting = true;
     this.authService.register(this.email.trim(), this.password).subscribe({
       next: () => {
-        // Regisztráció után egyből be is jelentkeztetjük
         this.login();
       },
       error: (err) => {
@@ -191,7 +183,6 @@ export class Account implements OnInit {
       error: (err) => console.error('Profil betöltési hiba:', err),
     });
   }
-    // --- Toast (lebegő értesítés) ---
   toastMessage: string | null = null;
   toastType: 'error' | 'success' = 'error';
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
