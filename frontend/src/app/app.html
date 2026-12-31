@@ -4,22 +4,24 @@
 
     <nav class="nav-links">
       <a routerLink="/">KEZDŐLAP</a>
+      @if (authService.currentUser()?.role === 'admin') {
+      <a routerLink="/admin">ADMIN</a>
+      }
       <a routerLink="/cars" class="nav-cta">GARÁZSOM</a>
-
-      <a routerLink="/account" class="nav-profile">
-        @if (authService.currentUser(); as user) {
-          @if (user.avatar_url) {
-            <img [src]="user.avatar_url" alt="Profilkép" class="nav-avatar" />
-          } @else {
-            <span class="nav-avatar-placeholder">
-              {{ user.email[0].toUpperCase() }}
-            </span>
-          }
-          <span class="nav-username">{{ getDisplayName() }}</span>
-        } @else {
-          <span>BEJELENTKEZÉS</span>
-        }
-      </a>
+    <a routerLink="/account" class="nav-profile">
+      @if (authService.currentUser(); as user) {
+      @if (user.avatar_url) {
+      <img [src]="user.avatar_url" alt="Profilkép" class="nav-avatar" />
+      } @else {
+      <span class="nav-avatar-placeholder">
+        {{ user.email[0].toUpperCase() }}
+      </span>
+      }
+      <span class="nav-username">{{ getDisplayName() }}</span>
+      } @else {
+      <span>BEJELENTKEZÉS</span>
+      }
+    </a>
     </nav>
   </div>
 </header>
@@ -55,7 +57,9 @@
   <div class="footer-bottom">
     <p>© 2026 CarLog Pro — Készítette: Zsombor Juhász. Minden jog fenntartva.</p>
     <p class="footer-legal">
-      Adatkezelés: az alkalmazás kizárólag a működéshez szükséges munkamenet-adatokat (JWT token) tárolja a böngészőben (`localStorage`), követősütiket nem használ. A rögzített szervizadatok tájékoztató jellegűek, nem helyettesítik a hivatalos műszaki dokumentációt.
+      Adatkezelés: az alkalmazás kizárólag a működéshez szükséges munkamenet-adatokat (JWT token) tárolja a böngészőben
+      (`localStorage`), követősütiket nem használ. A rögzített szervizadatok tájékoztató jellegűek, nem helyettesítik a
+      hivatalos műszaki dokumentációt.
     </p>
   </div>
 </footer>

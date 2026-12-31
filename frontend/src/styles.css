@@ -20,7 +20,7 @@ body {
       rgba(5, 10, 24, 0.84) 55%,
       #050a18 100%
     ),
-    url('/bg-mountains.jpg') center / cover no-repeat fixed;
+    url('/bg-mountains.jpg') center / cover no-repeat;
 }
 
 /* Közös üveg-keret (glassmorphism) */
@@ -29,9 +29,9 @@ body {
   margin: 0 auto;
   padding: 2.5rem;
   border-radius: 22px;
-  background: rgba(11, 17, 32, 0.66);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(11, 17, 32, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
 }
@@ -205,4 +205,29 @@ input[type="number"] {
 .btn-danger:active,
 .btn-danger-sm:active {
   transform: scale(0.97);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.btn-admin-yellow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1.3rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  background: #facc15;
+  color: #050a18;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.btn-admin-yellow:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
 }

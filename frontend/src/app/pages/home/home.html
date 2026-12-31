@@ -25,6 +25,14 @@
           {{ isLoggedIn ? 'Garázsom ' : 'Bejelentkezés ' }}
         </a>
       </div>
+      <div class="hero-actions">
+        <a routerLink="/cars" class="btn-primary">Garázsom</a>
+
+        @if (authService.currentUser()?.role === 'admin') {
+        <a routerLink="/admin" class="btn-admin-yellow">Admin</a>
+        }
+      </div>
+
 
 
       <div class="tech-row">

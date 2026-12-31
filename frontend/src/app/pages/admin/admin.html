@@ -1,0 +1,145 @@
+<div class="page-bg">
+  <main class="glass-shell admin-page">
+    <header class="admin-header">
+      <div>
+        <span class="eyebrow">CARLOG PRO · ADMIN</span>
+        <h1>Admin Panel</h1>
+        <p>Felhasználók és járművek kezelése</p>
+      </div>
+      <a routerLink="/cars" class="btn-secondary">← Vissza a garázsba</a>
+    </header>
+
+    <!-- Fülváltó -->
+    <div class="tabs">
+      <button
+        type="button"
+        class="tab-btn"
+        [class.active]="activeTab === 'users'"
+        (click)="activeTab = 'users'"
+      >
+        Felhasználók ({{ users.length }})
+      </button>
+      <button
+        type="button"
+        class="tab-btn"
+        [class.active]="activeTab === 'cars'"
+        (click)="activeTab = 'cars'"
+      >
+        Autók ({{ allCars.length }})
+      </button>
+    </div>
+
+    @if (loading) {
+      <p class="status">Adatok betöltése...</p>
+    } @else if (errorMessage) {
+      <div class="msg-error">{{ errorMessage }}</div>
+    } @else if (activeTab === 'users') {
+      <!-- FELHASZNÁLÓK TÁBLÁZAT -->
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Név / Email</th>
+              <th>Szerepkör</th>
+              <th>Autók száma</th>
+              <th>User ID</th>
+              <th class="right">Műveletek</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users; track user.id) {
+              <tr>
+                <td class="primary-cell">
+                  @if (editingUserId === user.id) {
+                    <div class="inline-edit">
+                      <input
+                        type="email"
+                        [(ngModel)]="editEmail"
+                        placeholder="Új email"
+                      />
+                      <input
+                        type="password"
+                        [(ngModel)]="editPassword"
+                        placeholder="Új jelszó (opcionális)"
+                      />
+                    </div>
+                  } @else {
+                    {{ user.full_name || user.email || '—' }}
+                  }
+                </td>
+                <td>
+                  <span class="role-badge" [class.is-admin]="user.role === 'admin'">
+                    {{ user.role }}
+                  </span>
+                </td>
+                <td>{{ (user.cars ?? []).length }} db</td>
+                <td class="mono">{{ user.id }}</td>
+                <td class="right actions-cell">
+                  @if (editingUserId === user.id) {
+                    <button type="button" class="btn-save-sm" (click)="saveUser(user)">
+                      Mentés
+                    </button>
+                    <button type="button" class="btn-cancel-sm" (click)="cancelEditUser()">
+                      Mégse
+                    </button>
+                  } @else {
+                    <button type="button" class="btn-edit-sm" (click)="startEditUser(user)">
+                      Szerkesztés
+                    </button>
+                    <button type="button" class="btn-danger-sm" (click)="deleteUser(user.id)">
+                      Törlés
+                    </button>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="empty">Nincsenek felhasználók.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <!-- AUTÓK TÁBLÁZAT -->
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Márka &amp; Modell</th>
+              <th>Évjárat</th>
+              <th>Kilométer</th>
+              <th>Rendszám</th>
+              <th>Tulajdonos</th>
+              <th class="right">Művelet</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (car of allCars; track car.id) {
+              <tr>
+                <td class="primary-cell">{{ car.brand }} {{ car.model }}</td>
+                <td>{{ car.year }}</td>
+                <td>{{ car.current_mileage }} km</td>
+                <td>{{ car.license_plate || '—' }}</td>
+                <td>{{ car.owner_name }}</td>
+                <td class="right">
+                  <button
+                    type="button"
+                    class="btn-danger-sm"
+                    (click)="deleteCar(car.id, car.owner_id)"
+                  >
+                    Törlés
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="empty">Nincsenek autók.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </main>
+</div>

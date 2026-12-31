@@ -2,6 +2,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from routers import cars, service_logs, auth
 from exceptions import register_exception_handlers
+from routers import cars, service_logs, auth, admin
+
+
 
 app = FastAPI(title="CarLog Pro API")
 register_exception_handlers(app)
@@ -25,7 +28,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(cars.router)
 app.include_router(service_logs.router)
-
+app.include_router(admin.router)
 
 @app.get("/", tags=["Maintenance"])
 def root():

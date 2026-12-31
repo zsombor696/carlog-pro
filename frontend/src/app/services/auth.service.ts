@@ -13,6 +13,7 @@ export interface UserProfile {
   email: string;
   created_at: string;
   avatar_url: string | null;
+  role?: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -75,4 +76,9 @@ export class AuthService {
       })
     );
   }
+  // auth.service.ts (példa)
+get isAdmin(): boolean {
+  return localStorage.getItem('role') === 'admin';
+}
+
 }

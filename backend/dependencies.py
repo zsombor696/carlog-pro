@@ -15,8 +15,26 @@ def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(securit
                 detail="Érvénytelen vagy lejárt token.",
             )
         return user_response.user
-    except Exception:
+    except HTTPException:
+        raise
+    except Exception as e:
+        print("AUTH HIBA:", repr(e))
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Sikertelen hitelesítés.",
+            detail=f"Sikertelen hitelesítés: {str(e)}",
         )
+
+
+def require_admin(current_user=Depends(get_current_user)):
+    response = (
+        supabase.table("profiles")
+        .select("role")
+        .eq("id", current_user.id)
+        .execute()
+    )
+    if not response.data or response.data[0].get("role") != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Nincs admin jogosultságod ehhez a művelethez.",
+        )
+    return current_user
