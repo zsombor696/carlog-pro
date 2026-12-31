@@ -27,12 +27,18 @@ export class Cars implements OnInit {
   isSubmitting = false;
 
   cars: Car[] = [];
-  newCar: CarCreate = {
-    brand: '',
-    model: '',
-    year: 2026,
-    current_mileage: 0,
-  };
+  newCar: {
+    brand: string;
+    model: string;
+    year: number;
+    current_mileage: number | null;
+  } = {
+      brand: '',
+      model: '',
+      year: 2026,
+      current_mileage: null,
+    };
+
 
   ngOnInit(): void {
     if (this.authService.getToken()) {
@@ -123,10 +129,16 @@ export class Cars implements OnInit {
 
   addCar(): void {
     if (!this.newCar.brand || !this.newCar.model) return;
-    this.carService.createCar(this.newCar).subscribe({
+
+    const payload: CarCreate = {
+      ...this.newCar,
+      current_mileage: this.newCar.current_mileage ?? 0,
+    };
+
+    this.carService.createCar(payload).subscribe({
       next: (created) => {
         this.cars = [...this.cars, created];
-        this.newCar = { brand: '', model: '', year: 2026, current_mileage: 0 };
+        this.newCar = { brand: '', model: '', year: 2026, current_mileage: null };
         this.cdr.detectChanges();
       },
       error: (err) => console.error('Hiba hozzáadáskor:', err),

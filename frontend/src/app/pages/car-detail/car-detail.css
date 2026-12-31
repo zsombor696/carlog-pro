@@ -19,12 +19,17 @@
 }
 
 .hero-card,
+.car-header,
+.detail-header,
+.add-log-panel,
+.logs-panel,
 .panel {
-  padding: 1.75rem;
-  border-radius: 16px;
-  background: #0b1120;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  margin-bottom: 1.5rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .hero-top {
@@ -264,4 +269,14 @@ input:focus {
   .log-form .wide {
     grid-column: span 1;
   }
+}
+
+.logs-panel:last-child,
+.panel:last-child {
+  border-bottom: none;
+  padding-bottom: 0.5rem;
+}
+
+.glass-shell {
+  padding: 2rem 2.25rem;
 }

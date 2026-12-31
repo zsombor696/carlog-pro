@@ -21,8 +21,8 @@
       <form (ngSubmit)="addCar()" class="add-car-form">
         <input [(ngModel)]="newCar.brand" name="brand" placeholder="Márka" required />
         <input [(ngModel)]="newCar.model" name="model" placeholder="Modell" required />
-        <input [(ngModel)]="newCar.year" name="year" type="number" placeholder="Évjárat" required />
-        <input [(ngModel)]="newCar.current_mileage" name="mileage" type="number" placeholder="Km állás" />
+        <input type="number" [(ngModel)]="newCar.year" name="year" placeholder="Évjárat" required />
+        <input type="number" [(ngModel)]="newCar.current_mileage" name="mileage" placeholder="Km állás" />
         <button type="submit" class="btn-primary">+ Autó hozzáadása</button>
       </form>
 
