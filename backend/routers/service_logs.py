@@ -28,8 +28,8 @@ def add_car_log(car_id: int, log: ServiceLogCreate):
         raise HTTPException(status_code=400, detail="Nem sikerült hozzáadni a szerviznaplót.")
     return response.data[0]
 
-@router.get("/{log_id}"")
-def get_car_logs(car_id: int):
+@router.get("/{log_id}")
+def get_car_logs(car_id: int, log_id: int):
     response = (
         supabase.table("service_logs")
         .select("*")

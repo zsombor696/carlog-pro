@@ -1,0 +1,136 @@
+@if (toastMessage) {
+  <div class="toast" [class.toast-success]="toastType === 'success'" [class.toast-error]="toastType === 'error'">
+    {{ toastMessage }}
+  </div>
+}
+<div class="page-bg">
+    @if (!isLoggedIn) {
+    <div class="glass-shell auth-shell">
+        <div class="auth-header">
+            <span class="eyebrow">CARLOG PRO</span>
+            <h2>{{ authMode === 'login' ? 'Bejelentkezés' : 'Fiók létrehozása' }}</h2>
+            <p class="subtitle">
+                {{ authMode === 'login'
+                ? 'Jelentkezz be a garázsod és a fiókod eléréséhez.'
+                : 'Regisztrálj néhány másodperc alatt, és egyből be is lépsz.' }}
+            </p>
+        </div>
+
+        <div class="auth-tabs">
+            <button type="button" [class.active]="authMode === 'login'" (click)="switchAuthMode('login')">
+                Bejelentkezés
+            </button>
+            <button type="button" [class.active]="authMode === 'register'" (click)="switchAuthMode('register')">
+                Regisztráció
+            </button>
+        </div>
+
+        @if (authError) {
+        <div class="msg-error">{{ authError }}</div>
+        }
+
+        <form (ngSubmit)="authMode === 'login' ? login() : register()" class="account-form">
+            <div class="field">
+                <label for="auth-email">Email cím</label>
+                <input id="auth-email" [(ngModel)]="email" name="email" type="email" placeholder="pelda@email.com"
+                    required />
+            </div>
+
+            <div class="field">
+                <label for="auth-password">Jelszó</label>
+                <input id="auth-password" [(ngModel)]="password" name="password" type="password" placeholder="••••••••"
+                    required />
+            </div>
+
+            @if (authMode === 'register') {
+            <div class="field">
+                <label for="auth-confirm">Jelszó megerősítése</label>
+                <input id="auth-confirm" [(ngModel)]="confirmPassword" name="confirmPassword" type="password"
+                    placeholder="••••••••" required />
+            </div>
+            }
+
+            <button type="submit" class="btn-primary" [disabled]="isSubmitting">
+                {{
+                isSubmitting
+                ? 'Kis türelmet...'
+                : authMode === 'login'
+                ? 'Bejelentkezés →'
+                : 'Regisztráció és belépés →'
+                }}
+            </button>
+        </form>
+    </div>
+    } @else {
+    <div class="glass-shell">
+        <div class="account-header">
+            <div>
+                <span class="eyebrow">FIÓKKEZELÉS</span>
+                <h2>Fiókom</h2>
+                <p class="subtitle">Módosítsd az email címedet vagy a jelszavadat.</p>
+            </div>
+            <button (click)="logout()" class="btn-secondary">Kijelentkezés</button>
+        </div>
+
+        <div class="account-grid">
+            <section class="account-card profile-summary">
+                <div class="avatar-wrap">
+                    @if (avatarUrl) {
+                    <img [src]="avatarUrl" alt="Profilkép" class="avatar-img" />
+                    } @else {
+                    <div class="avatar-placeholder">{{ userEmail ? userEmail[0].toUpperCase() : '?' }}</div>
+                    }
+                    <label class="btn-secondary avatar-upload-btn">
+                        {{ isUploadingAvatar ? 'Feltöltés...' : 'Kép módosítása' }}
+                        <input type="file" accept="image/*" (change)="onAvatarSelected($event)" hidden />
+                    </label>
+                </div>
+
+                <div class="profile-info">
+                    <p><strong>Email:</strong> {{ userEmail }}</p>
+                    <p><strong>Csatlakozás dátuma:</strong> {{ joinedAt | date:'yyyy. MM. dd.' }}</p>
+                </div>
+            </section>
+
+            <section class="account-card">
+                <h3>Email cím módosítása</h3>
+                <p class="card-desc">Add meg az új email címet, amellyel be szeretnél jelentkezni.</p>
+                @if (emailMessage) { <div class="msg-success">{{ emailMessage }}</div> }
+                @if (emailError) { <div class="msg-error">{{ emailError }}</div> }
+                <form (ngSubmit)="changeEmail()" class="account-form">
+                    <div class="field">
+                        <label for="new-email">Új email cím</label>
+                        <input id="new-email" [(ngModel)]="newEmail" name="newEmail" type="email"
+                            placeholder="uj.email@pelda.com" required />
+                    </div>
+                    <button type="submit" class="btn-primary" [disabled]="isUpdatingEmail">
+                        {{ isUpdatingEmail ? 'Mentés...' : 'Email frissítése' }}
+                    </button>
+                </form>
+            </section>
+
+            <section class="account-card">
+                <h3>Jelszó módosítása</h3>
+                <p class="card-desc">Használj legalább 6 karakter hosszú, erős jelszót.</p>
+                @if (passwordMessage) { <div class="msg-success">{{ passwordMessage }}</div> }
+                @if (passwordError) { <div class="msg-error">{{ passwordError }}</div> }
+                <form (ngSubmit)="changePassword()" class="account-form">
+                    <div class="field">
+                        <label for="new-password">Új jelszó</label>
+                        <input id="new-password" [(ngModel)]="newPassword" name="newPassword" type="password"
+                            placeholder="••••••••" required />
+                    </div>
+                    <div class="field">
+                        <label for="confirm-password">Új jelszó megerősítése</label>
+                        <input id="confirm-password" [(ngModel)]="newConfirmPassword" name="newConfirmPassword"
+                            type="password" placeholder="••••••••" required />
+                    </div>
+                    <button type="submit" class="btn-primary" [disabled]="isUpdatingPassword">
+                        {{ isUpdatingPassword ? 'Mentés...' : 'Jelszó frissítése' }}
+                    </button>
+                </form>
+            </section>
+        </div>
+    </div>
+    }
+</div>

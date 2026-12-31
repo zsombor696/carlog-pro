@@ -1,0 +1,48 @@
+<div class="page-bg">
+  @if (!isLoggedIn) {
+    <div class="glass-shell center-shell">
+      <span class="eyebrow">CARLOG PRO</span>
+      <h2>Nincs bejelentkezve</h2>
+      <p class="fleet-summary">A garázsod megtekintéséhez jelentkezz be.</p>
+      <a routerLink="/account" class="btn-primary">Bejelentkezés →</a>
+    </div>
+  } @else {
+    <div class="glass-shell">
+      <div class="garage-header">
+        <div>
+          <span class="eyebrow">CARLOG PRO · GARÁZS</span>
+          <h2>Garázsom</h2>
+          <p class="fleet-summary">
+            Összes szervizköltség: <strong>{{ getTotalFleetCost() | number }} Ft</strong>
+          </p>
+        </div>
+      </div>
+
+      <form (ngSubmit)="addCar()" class="add-car-form">
+        <input [(ngModel)]="newCar.brand" name="brand" placeholder="Márka" required />
+        <input [(ngModel)]="newCar.model" name="model" placeholder="Modell" required />
+        <input [(ngModel)]="newCar.year" name="year" type="number" placeholder="Évjárat" required />
+        <input [(ngModel)]="newCar.current_mileage" name="mileage" type="number" placeholder="Km állás" />
+        <button type="submit" class="btn-primary">+ Autó hozzáadása</button>
+      </form>
+
+      <div class="cars-grid">
+        @for (car of cars; track car.id) {
+          <a [routerLink]="['/cars', car.id]" class="car-card">
+            <div class="car-card-top">
+              <h3>{{ car.brand }} {{ car.model }}</h3>
+              <span class="year-badge">{{ car.year }}</span>
+            </div>
+            <p class="mileage">{{ car.current_mileage | number }} km</p>
+            <div class="car-card-footer">
+              <span>{{ (car.service_logs || []).length }} bejegyzés</span>
+              <span class="cost">{{ getTotalCost(car) | number }} Ft</span>
+            </div>
+          </a>
+        } @empty {
+          <p class="empty-state">Még nincs autó a garázsodban. Adj hozzá egyet felül!</p>
+        }
+      </div>
+    </div>
+  }
+</div>

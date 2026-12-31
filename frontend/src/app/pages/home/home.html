@@ -1,28 +1,38 @@
-<section class="hero">
-  <div class="hero-content">
-    <span class="badge">CarLog Pro</span>
-    <h1>Tartsd kézben az autóid szervizelőéletét.</h1>
-    <p>
-      Egy modern, átlátható garázs- és szerviznapló alkalmazás, ahol minden javítás,
-      kilométerállás és költség egy helyen van.
-    </p>
-    <div class="hero-actions">
-      <a routerLink="/garage" class="btn-primary">Ugrás a garázsba</a>
-    </div>
-  </div>
-</section>
+<section class="split-layout">
+  <!-- Bal oldal: tiszta, éles kép -->
+  <div class="split-left"></div>
 
-<section class="features">
-  <div class="feature-card">
-    <h3>Garázskezelés</h3>
-    <p>Kövesd az összes autód adatait, rendszámát és aktuális kilométerállását.</p>
-  </div>
-  <div class="feature-card">
-    <h3>Szerviznapló</h3>
-    <p>Rögzíts olajcseréket, javításokat, dátumokat és megjegyzéseket másodpercek alatt.</p>
-  </div>
-  <div class="feature-card">
-    <h3>Költségösszesítés</h3>
-    <p>Azonnali rálátás az egyes autók és a teljes flotta szervizköltségeire.</p>
+  <!-- Jobb oldal: tömör sötétkék panel 100%-os olvashatósággal -->
+  <div class="split-right">
+    <div class="content-box">
+      <span class="eyebrow">CARLOG PRO · v1.0</span>
+
+      <h1>
+        TARTSD KÉZBEN<br />
+        <span class="light-line">A SZERVIZEKET</span>
+      </h1>
+
+      <div class="divider-line"></div>
+
+      <p class="hero-text">
+        Modern, letisztult garázs- és szerviznapló alkalmazás.
+        Minden javítás, kilométerállás és költség egyetlen átlátható felületen,
+        elveszett papírok nélkül.
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/account" class="btn-main">
+          {{ isLoggedIn ? 'Garázsom ' : 'Bejelentkezés ' }}
+        </a>
+      </div>
+
+
+      <div class="tech-row">
+        <span>ANGULAR</span>
+        <span>TYPESCRIPT</span>
+        <span>FASTAPI</span>
+        <span>SUPABASE</span>
+      </div>
+    </div>
   </div>
 </section>

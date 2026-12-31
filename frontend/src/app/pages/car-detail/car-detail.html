@@ -1,0 +1,114 @@
+<div class="page-bg">
+    <div class="glass-shell">
+        <div class="detail-page">
+            <a routerLink="/cars" class="back-link">← Vissza a garázsba</a>
+
+            @if (loading) {
+            <p class="state-text">Betöltés...</p>
+            } @else if (errorMsg && !car) {
+            <div class="error-box">{{ errorMsg }}</div>
+            } @else if (car) {
+            @if (errorMsg) {
+            <div class="error-box">{{ errorMsg }}</div>
+            }
+
+            <!-- Autó fejléc kártya -->
+            <section class="hero-card">
+                @if (!isEditingCar) {
+                <div class="hero-top">
+                    <div>
+                        <div class="title-row">
+                            <h1>{{ car.brand }} {{ car.model }}</h1>
+                            <span class="year-badge">{{ car.year }}</span>
+                        </div>
+                        <p class="meta">
+                            {{ car.current_mileage | number }} km
+                            @if (car.license_plate) {
+                            <span> · Rendszám: {{ car.license_plate }}</span>
+                            }
+                        </p>
+                    </div>
+
+                    <div class="hero-actions">
+                        <button type="button" class="btn-secondary" (click)="startEditCar()">Szerkesztés</button>
+                        <button type="button" class="btn-danger" (click)="deleteCar()">Törlés</button>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat">
+                        <span class="stat-label">Bejegyzések</span>
+                        <strong>{{ (car.service_logs || []).length }} db</strong>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Összes szervizköltség</span>
+                        <strong class="accent">{{ getTotalCost() | number }} Ft</strong>
+                    </div>
+                </div>
+                } @else {
+                <h3>Autó adatainak szerkesztése</h3>
+                <form (ngSubmit)="saveCarEdit()" class="edit-car-form">
+                    <input [(ngModel)]="editCarData.brand" name="editBrand" placeholder="Márka" required />
+                    <input [(ngModel)]="editCarData.model" name="editModel" placeholder="Modell" required />
+                    <input [(ngModel)]="editCarData.year" name="editYear" type="number" placeholder="Évjárat"
+                        required />
+                    <input [(ngModel)]="editCarData.license_plate" name="editPlate" placeholder="Rendszám" />
+                    <input [(ngModel)]="editCarData.current_mileage" name="editMileage" type="number"
+                        placeholder="Km állás" />
+                    <div class="edit-actions">
+                        <button type="submit" class="btn-primary">Mentés</button>
+                        <button type="button" class="btn-secondary" (click)="cancelEditCar()">Mégse</button>
+                    </div>
+                </form>
+                }
+            </section>
+
+            <!-- Új szerviznapló űrlap -->
+            <section class="panel">
+                <h2>Új szervizbejegyzés</h2>
+                <form (ngSubmit)="addLog()" class="log-form">
+                    <input [(ngModel)]="newLog.title" name="logTitle" placeholder="Művelet (pl. Olajcsere)" required />
+                    <input [(ngModel)]="newLog.mileage" name="logMileage" type="number" placeholder="Km állás"
+                        required />
+                    <input [(ngModel)]="newLog.cost" name="logCost" type="number" placeholder="Költség (Ft)" />
+                    <input [(ngModel)]="newLog.service_date" name="logDate" type="date" />
+                    <input [(ngModel)]="newLog.notes" name="logNotes" placeholder="Megjegyzés (opcionális)"
+                        class="wide" />
+                    <button type="submit" class="btn-primary">+ Hozzáadás</button>
+                </form>
+            </section>
+
+            <!-- Szerviznaplók listája -->
+            <section class="panel">
+                <h2>Szervizelőzmények</h2>
+                <div class="logs-list">
+                    @for (log of car.service_logs || []; track log.id) {
+                    <div class="log-card">
+                        <div class="log-main">
+                            <div class="log-title-row">
+                                <strong>{{ log.title }}</strong>
+                                @if (log.service_date) {
+                                <span class="log-date">{{ log.service_date }}</span>
+                                }
+                            </div>
+                            <p class="log-meta">
+                                {{ log.mileage | number }} km
+                                @if (log.notes) {
+                                <span> · {{ log.notes }}</span>
+                                }
+                            </p>
+                        </div>
+                        <div class="log-right">
+                            <span class="log-cost">{{ log.cost ?? 0 | number }} Ft</span>
+                            <button type="button" class="btn-danger-sm" (click)="deleteLog(log.id)">Törlés</button>
+                        </div>
+                    </div>
+                    } @empty {
+                    <p class="state-text">Még nincs szervizbejegyzés ehhez az autóhoz.</p>
+                    }
+                </div>
+            </section>
+            }
+        </div>
+    </div>
+</div>

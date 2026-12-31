@@ -1,77 +1,61 @@
-<h1>CarLog Pro</h1>
+<header class="navbar">
+  <div class="navbar-inner">
+    <a routerLink="/" class="logo">CarLog <span>Pro</span></a>
 
-@if (!isLoggedIn) {
-  <form (ngSubmit)="login()">
-    <input [(ngModel)]="email" name="email" type="email" placeholder="Email" required>
-    <input [(ngModel)]="password" name="password" type="password" placeholder="Jelszó" required>
-    <button type="submit">Bejelentkezés</button>
-    <button type="button" (click)="register()">Regisztráció</button>
-  </form>
-} @else {
-  <button (click)="logout()">Kijelentkezés</button>
+    <nav class="nav-links">
+      <a routerLink="/">KEZDŐLAP</a>
+      <a routerLink="/cars" class="nav-cta">GARÁZSOM</a>
 
-  <form (ngSubmit)="addCar()">
-    <input [(ngModel)]="newCar.brand" name="brand" placeholder="Márka" required>
-    <input [(ngModel)]="newCar.model" name="model" placeholder="Modell" required>
-    <input [(ngModel)]="newCar.year" name="year" type="number" placeholder="Évjárat" required>
-    <input [(ngModel)]="newCar.current_mileage" name="mileage" type="number" placeholder="Km állás">
-    <button type="submit">Hozzáadás</button>
-  </form>
-
-  <hr>
-
-  @for (car of cars; track car.id) {
-    <div class="car-item">
-      @if (editingCarId === car.id) {
-        <input [(ngModel)]="editCarData.brand" placeholder="Márka" />
-        <input [(ngModel)]="editCarData.model" placeholder="Modell" />
-        <input type="number" [(ngModel)]="editCarData.year" />
-        <input type="number" [(ngModel)]="editCarData.current_mileage" />
-        <button type="button" (click)="saveEdit(car.id)">Mentés</button>
-        <button type="button" (click)="cancelEdit()">Mégse</button>
-      } @else {
-        <span>
-          <strong>{{ car.brand }} {{ car.model }}</strong> ({{ car.year }}) — {{ car.current_mileage }} km
-        </span>
-        <button type="button" (click)="toggleLogs(car.id)">Szerviznapló</button>
-        <button type="button" (click)="startEdit(car)">Szerkesztés</button>
-        <button type="button" (click)="deleteCar(car.id)">Törlés</button>
-      }
-
-      @if (selectedCarId === car.id) {
-        <div class="logs-panel">
-          <h4>Szervizelőzmények</h4>
-
-          <form (ngSubmit)="addLog(car)">
-            <input [(ngModel)]="newLog.title" name="logTitle" placeholder="Művelet (pl. Olajcsere)" required />
-            <input type="number" [(ngModel)]="newLog.mileage" name="logMileage" placeholder="Km" required />
-            <input type="number" [(ngModel)]="newLog.cost" name="logCost" placeholder="Költség" />
-            <input type="date" [(ngModel)]="newLog.service_date" name="logDate" />
-            <input [(ngModel)]="newLog.notes" name="logNotes" placeholder="Megjegyzés" />
-            <button type="submit">Napló hozzáadása</button>
-          </form>
-
-          @for (log of car.service_logs || []; track log.id) {
-            <div class="log-item">
-              <span>
-                <strong>{{ log.title }}</strong> — {{ log.mileage }} km | {{ log.cost ?? 0 }} | {{ log.service_date }}
-                @if (log.notes) { <em>({{ log.notes }})</em> }
-              </span>
-              <button type="button" (click)="deleteLog(car, log.id)">Törlés</button>
-            </div>
-          } @empty {
-            <p>Még nincs szervizbejegyzés ehhez az autóhoz.</p>
+      <a routerLink="/account" class="nav-profile">
+        @if (authService.currentUser(); as user) {
+          @if (user.avatar_url) {
+            <img [src]="user.avatar_url" alt="Profilkép" class="nav-avatar" />
+          } @else {
+            <span class="nav-avatar-placeholder">
+              {{ user.email[0].toUpperCase() }}
+            </span>
           }
-          <div class="total-cost">
-            <strong>Teljes költség: </strong> {{ getTotalCost(car)}} Ft
-          </div>
-          <div class="fleet-summary">
-            <h3>Összes szervizköltség: {{ getTotalFleetCost() | number }} Ft</h3>
-          </div>
-        </div>
-      }
+          <span class="nav-username">{{ getDisplayName() }}</span>
+        } @else {
+          <span>BEJELENTKEZÉS</span>
+        }
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+<main class="container">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a routerLink="/" class="footer-logo">CarLog <span>Pro</span></a>
+      <p class="footer-desc">
+        Modern garázs- és szerviznapló alkalmazás. Minden szerviz, km-állás és költség egyetlen átlátható felületen.
+      </p>
     </div>
-  } @empty {
-    <p>Még nincs autó a listában.</p>
-  }
-}
+
+    <div class="footer-links">
+      <h4>Navigáció</h4>
+      <a routerLink="/">Kezdőlap</a>
+      <a routerLink="/cars">Garázsom</a>
+      <a routerLink="/account">Fiókom</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>Kapcsolat & Forrás</h4>
+      <a href="https://github.com/zsombor696/carlog-pro" target="_blank" rel="noopener">GitHub repository</a>
+      <a href="mailto:juhasz.zsombor12@gmail.com">juhasz.zsombor12@gmail.com</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 CarLog Pro — Készítette: Zsombor Juhász. Minden jog fenntartva.</p>
+    <p class="footer-legal">
+      Adatkezelés: az alkalmazás kizárólag a működéshez szükséges munkamenet-adatokat (JWT token) tárolja a böngészőben (`localStorage`), követősütiket nem használ. A rögzített szervizadatok tájékoztató jellegűek, nem helyettesítik a hivatalos műszaki dokumentációt.
+    </p>
+  </div>
+</footer>

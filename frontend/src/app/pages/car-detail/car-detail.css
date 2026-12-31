@@ -1,0 +1,267 @@
+.detail-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 120px 2rem 4rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.back-link:hover {
+  color: #f8fafc;
+}
+
+.hero-card,
+.panel {
+  padding: 1.75rem;
+  border-radius: 16px;
+  background: #0b1120;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.title-row h1 {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.year-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(96, 165, 250, 0.15);
+  color: #60a5fa;
+}
+
+.meta {
+  margin: 0.45rem 0 0;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.stats-row {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.stat strong {
+  font-size: 1.25rem;
+  color: #f8fafc;
+}
+
+.stat strong.accent {
+  color: #60a5fa;
+}
+
+.panel h2,
+.hero-card h3 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.edit-car-form,
+.log-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+}
+
+.log-form .wide {
+  grid-column: span 2;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 0.65rem;
+  grid-column: 1 / -1;
+}
+
+input {
+  padding: 0.7rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #050a18;
+  color: #f8fafc;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+input:focus {
+  border-color: #60a5fa;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-danger-sm {
+  padding: 0.68rem 1.2rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-primary {
+  background: #f8fafc;
+  color: #050a18;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.btn-danger,
+.btn-danger-sm {
+  background: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.btn-danger:hover,
+.btn-danger-sm:hover {
+  background: rgba(239, 68, 68, 0.28);
+}
+
+.btn-danger-sm {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8rem;
+}
+
+.logs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.log-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: #050a18;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.log-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.log-title-row strong {
+  color: #f8fafc;
+  font-size: 1rem;
+}
+
+.log-date {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.log-meta {
+  margin: 0.25rem 0 0;
+  color: #94a3b8;
+  font-size: 0.88rem;
+}
+
+.log-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.log-cost {
+  font-weight: 700;
+  color: #60a5fa;
+  font-size: 0.95rem;
+}
+
+.error-box {
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  font-size: 0.88rem;
+}
+
+.state-text {
+  color: #94a3b8;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 640px) {
+  .detail-page {
+    padding: 100px 1.25rem 3rem;
+  }
+  .log-form .wide {
+    grid-column: span 1;
+  }
+}

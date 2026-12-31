@@ -1,74 +1,140 @@
-.hero {
-  max-width: 960px;
-  margin: 4rem auto 3rem;
-  padding: 0 1.5rem;
-  text-align: center;
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  width: 100%;
 }
 
-.badge {
+/* Bal 50%: éles kép, egy nagyon finom kék-sötét tónussal */
+.split-left {
+  background:
+    linear-gradient(rgba(5, 10, 24, 0.15), rgba(5, 10, 24, 0.35)),
+    url('/bg-mountains.jpg') center / cover no-repeat;
+  min-height: 100vh;
+}
+
+/* Jobb 50%: tömör, nyugodt háttér — tökéletes olvashatóság */
+.split-right {
+  background-color: #050a18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 4rem 4rem;
+}
+
+.content-box {
+  width: 100%;
+  max-width: 460px;
+}
+
+.eyebrow {
   display: inline-block;
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.15);
-  color: #38bdf8;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #60a5fa;
   margin-bottom: 1.25rem;
 }
 
-.hero h1 {
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  line-height: 1.15;
-  margin: 0 0 1rem;
+.content-box h1 {
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.22;
+  color: #f8fafc;
+  margin: 0;
 }
 
-.hero p {
-  max-width: 620px;
-  margin: 0 auto 2rem;
-  opacity: 0.8;
-  font-size: 1.1rem;
-  line-height: 1.6;
+.content-box .light-line {
+  font-weight: 300;
+  color: #cbd5e1;
 }
 
-.btn-primary {
-  display: inline-block;
-  padding: 0.85rem 1.8rem;
-  border-radius: 10px;
-  background: #38bdf8;
-  color: #0f172a;
+.divider-line {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.22);
+  margin: 2rem 0 1.75rem;
+}
+
+.hero-text {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #94a3b8;
+  margin: 0 0 2.25rem;
+}
+
+.hero-actions {
+  margin-bottom: 3rem;
+}
+
+/* Letisztult fehér fő gomb (sárga majd a legvégén!) */
+.btn-main {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 1.85rem;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #050a18;
   font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
   text-decoration: none;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
-.btn-primary:hover {
+.btn-main:hover {
   opacity: 0.9;
   transform: translateY(-1px);
 }
 
-.features {
-  max-width: 960px;
-  margin: 0 auto 4rem;
-  padding: 0 1.5rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+.tech-row {
+  display: flex;
+  flex-wrap: wrap;
   gap: 1.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #475569;
 }
 
-.feature-card {
-  padding: 1.5rem;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+/* Mobil / tablet nézet: egymás alá kerülnek */
+@media (max-width: 900px) {
+  .split-layout {
+    grid-template-columns: 1fr;
+  }
+  .split-left {
+    min-height: 38vh;
+  }
+  .split-right {
+    padding: 3.5rem 2rem;
+  }
 }
 
-.feature-card h3 {
-  margin: 0 0 0.5rem;
-  font-size: 1.15rem;
+.split-left {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(5, 10, 24, 0.78) 0%,
+      rgba(5, 10, 24, 0.15) 28%,
+      rgba(5, 10, 24, 0.35) 100%
+    ),
+    url('/bg-mountains.jpg') center / cover no-repeat;
+  min-height: 100vh;
+}
+/* Bal oldali kép finom, lassabb megjelenése */
+.hero-image,
+.split-left {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.feature-card p {
-  margin: 0;
-  opacity: 0.75;
-  line-height: 1.5;
+/* Jobb oldali szöveges blokk lépcsőzetes beúszása */
+.hero-content > *,
+.split-right > * {
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+.hero-content > *:nth-child(1), .split-right > *:nth-child(1) { animation-delay: 0.05s; }
+.hero-content > *:nth-child(2), .split-right > *:nth-child(2) { animation-delay: 0.12s; }
+.hero-content > *:nth-child(3), .split-right > *:nth-child(3) { animation-delay: 0.19s; }
+.hero-content > *:nth-child(4), .split-right > *:nth-child(4) { animation-delay: 0.26s; }
