@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://A-TE-RENDER-URL-ED.onrender.com',
+  apiUrl: 'https://carlog-pro-g0s5.onrender.com/',
 };
