@@ -3,23 +3,18 @@ from fastapi.middleware.cors import CORSMiddleware
 from routers import cars, service_logs, auth
 from exceptions import register_exception_handlers
 from routers import cars, service_logs, auth, admin
-
+import os
 
 
 app = FastAPI(title="CarLog Pro API")
 register_exception_handlers(app)
 
-origins = [
-    "http://localhost:4200",
-    "http://127.0.0.1:4200",
-]
+raw_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:4200")
+origins = [o.strip().rstrip("/") for o in raw_origins.split(",") if o.strip()]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:4200",
-        "http://127.0.0.1:4200",
-    ],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
