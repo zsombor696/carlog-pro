@@ -1,12 +1,44 @@
 # CarLog Pro
 
-A full-stack application for tracking vehicles and their service logs. Powered by a **FastAPI** backend, **Supabase (PostgreSQL)** with **JWT authentication**, and an **Angular + TypeScript** frontend.
+A full-stack vehicle and service log tracking application built with **Angular**, **FastAPI**, and **Supabase (PostgreSQL)** — featuring JWT authentication, role-based access control (Admin Panel), and full cloud deployment.
+
+## Live Demo
+
+- **Frontend (Vercel):** [https://carlog-pro-puce.vercel.app](https://carlog-pro-puce.vercel.app)
+- **Backend API Docs (Render):** [https://carlog-pro-g0s5.onrender.com/docs](https://carlog-pro-g0s5.onrender.com/docs)
+
+> *Note: The backend runs on Render's free tier, so the first request after inactivity may take 30–50 seconds to wake up.*
+
+### Test Account
+If you want to try out the app without registering:
+- **Email:** `teszt123@teszt.com`
+- **Password:** `teszt123`
+
+## Screenshots
+
+### Landing Page
+![CarLog Pro Landing Page](docs/screenshots/home.png)
+
+### Garage & Service Tracking
+![CarLog Pro Garage](docs/screenshots/garage.png)
+
+### Admin Panel
+![CarLog Pro Admin Panel](docs/screenshots/admin.png)
+
+## Features
+
+- **Authentication & Authorization:** User registration and login powered by Supabase JWT Auth, with automatic Bearer token injection via Angular HTTP interceptor.
+- **Garage Management (CRUD):** Add, view, edit, and delete vehicles with mileage tracking and total maintenance cost summaries.
+- **Service Logs (CRUD):** Track maintenance records, costs, dates, and notes per vehicle with embedded log retrieval.
+- **Admin Panel:** Role-based management view to inspect users, toggle admin roles, view vehicle counts, and manage records across the platform.
+- **Modern Dark UI:** Responsive, minimalist dark-themed interface built with custom CSS.
 
 ## Tech Stack
 
-- **Backend:** FastAPI, Pydantic
-- **Frontend:** Angular, TypeScript
+- **Frontend:** Angular, TypeScript, HTML, CSS
+- **Backend:** FastAPI, Pydantic, Python
 - **Database & Auth:** Supabase (PostgreSQL, JWT Auth)
+- **Deployment:** Vercel (Frontend), Render (Backend)
 - **Tooling:** `uv`, python-dotenv, Angular CLI
 
 ## Project Structure
@@ -14,26 +46,35 @@ A full-stack application for tracking vehicles and their service logs. Powered b
 ```text
 carlog-pro/
 ├── backend/
-│   ├── main.py                      # FastAPI entrypoint & CORS setup
+│   ├── main.py                      # FastAPI entrypoint, CORS & router registration
 │   ├── database.py                  # Supabase client initialization
 │   ├── dependencies.py              # JWT authentication dependency
+│   ├── exceptions.py                # Global exception handlers
 │   └── routers/
 │       ├── __init__.py
 │       ├── auth.py                  # Auth routes (login, register)
 │       ├── cars.py                  # Cars CRUD endpoints
-│       └── service_logs.py          # Service logs CRUD endpoints
+│       ├── service_logs.py          # Service logs CRUD endpoints
+│       └── admin.py                 # Admin management endpoints
 ├── frontend/
-│   └── src/app/
-│       ├── interceptors/
-│       │   └── auth.interceptor.ts  # JWT Bearer token injection
-│       ├── models/
-│       │   └── car.model.ts         # Car interfaces & utility types
-│       ├── services/
-│       │   ├── auth.services.ts     # Auth API calls (login, register)
-│       │   └── car.service.ts       # Cars CRUD API calls
-│       ├── app.config.ts
-│       ├── app.html
-│       └── app.ts
+│   ├── vercel.json                  # SPA routing configuration for Vercel
+│   ├── src/
+│   │   ├── environments/
+│   │   │   ├── environment.ts       # Local API URL
+│   │   │   └── environment.prod.ts  # Production Render API URL
+│   │   └── app/
+│   │       ├── interceptors/
+│   │       │   └── auth.interceptor.ts  # JWT Bearer token injection
+│   │       ├── models/
+│   │       │   └── car.model.ts         # Car & ServiceLog interfaces
+│   │       ├── services/
+│   │       │   ├── auth.services.ts     # Auth API calls
+│   │       │   └── car.service.ts       # Cars & logs CRUD API calls
+│   │       ├── app.config.ts
+│   │       ├── app.html
+│   │       └── app.ts
+├── docs/
+│   └── screenshots/                 # App screenshots for README
 └── .gitignore
 ```
 
@@ -53,12 +94,14 @@ carlog-pro/
    ```env
    SUPABASE_URL=your_supabase_project_url
    SUPABASE_KEY=your_supabase_publishable_key
+   SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
+   ALLOWED_ORIGINS=http://localhost:4200
    ```
 4. Run the development server:
    ```bash
    uv run fastapi dev main.py
    ```
-5. Open API docs at `http://127.0.0.1:8000/docs` to test endpoints via Swagger UI.
+5. Open Swagger UI at `[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)`.
 
 ### Frontend
 
@@ -76,26 +119,12 @@ carlog-pro/
    ```
 4. Open the app at `http://localhost:4200`.
 
-## API Endpoints
+## Author & Contact
 
-### Auth
-- `POST /auth/register` – Register a new user and create a profile
-- `POST /auth/login` – Authenticate user and retrieve JWT `access_token`
+**Zsombor Juhász**
+- **GitHub:** [@zsombor696](https://github.com/zsombor696)
+- **Email:** [juhasz.zsombor12@gmail.com](mailto:juhasz.zsombor12@gmail.com)
 
-### Cars
-- `POST /cars/` – Create a new car
-- `GET /cars/` – List all cars with embedded service logs
-- `PATCH /cars/{car_id}` – Partially update a car
-- `DELETE /cars/{car_id}` – Delete a car
+---
 
-### Service Logs
-- `POST /cars/{car_id}/logs/` – Add a service log to a car
-- `GET /cars/{car_id}/logs/` – List all service logs for a car
-- `PATCH /cars/{car_id}/logs/{log_id}` – Partially update a service log
-- `DELETE /cars/{car_id}/logs/{log_id}` – Delete a service log
-
-## Authentication
-
-Protected routes require a `Bearer` token returned from `/auth/login`.
-- **Frontend:** The `authInterceptor` automatically attaches the `Authorization: Bearer <token>` header from `localStorage`.
-- **Swagger UI (`/docs`):** Click **Authorize** and paste the `access_token`.
+*Built with curiosity, coffee, and a lot of debugging. If you found this project interesting, feel free to give it a ⭐!*
