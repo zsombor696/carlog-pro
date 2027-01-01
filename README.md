@@ -17,13 +17,13 @@ If you want to try out the app without registering:
 ## Screenshots
 
 ### Landing Page
-![CarLog Pro Landing Page](docs/screenshots/home.png)
+![CarLog Pro Landing Page](docs/screenshots/home.jpg)
 
 ### Garage & Service Tracking
-![CarLog Pro Garage](docs/screenshots/garage.png)
+![CarLog Pro Garage](docs/screenshots/garage.jpg)
 
 ### Admin Panel
-![CarLog Pro Admin Panel](docs/screenshots/admin.png)
+![CarLog Pro Admin Panel](docs/screenshots/admin.jpg)
 
 ## Features
 
